@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* ===== PALETA MOMOTUS ===== */
+@theme {
+  --color-indigo: #00467d;
+  /* brand */
+  --color-sky: #00c1fe;
+  /* support */
+  --color-alabaster: #e6eadc;
+  /* surface */
+  --color-pear: #ff593c;
+  /* accent CTA */
+  --color-ink: #0e1a23;
+  /* texto */
+
+  --radius-xl: 1rem;
+}
+
+/* Base tipográfica */
+@layer base {
+  :root {
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
+
+/* ===== Design System (sin borders marcados) ===== */
+@layer components {
+
+  /* Container */
+  .container-pro {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-sm transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo/40 active:translate-y-[1px] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-indigo text-white hover:bg-indigo/90;
+  }
+
+  .btn-accent {
+    @apply bg-pear text-white hover:bg-pear/90;
+  }
+
+  .btn-light {
+    @apply bg-white text-indigo hover:bg-white/90;
+  }
+
+  .btn-ghost {
+    @apply text-indigo hover:bg-alabaster/60;
+  }
+
+  .btn-ghost-light {
+    @apply text-white border border-white/40 hover:bg-white/10;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-2xl bg-white/90 backdrop-blur-sm transition-all duration-200 ease-out;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 16px 40px rgba(2, 6, 23, 0.12);
+    background-image: linear-gradient(145deg, #fff 0%, color-mix(in oklab, var(--color-alabaster) 60%, white) 100%);
+  }
+
+  /* Icon pill */
+  .icon-pill {
+    @apply w-11 h-11 rounded-xl flex items-center justify-center;
+    background-color: color-mix(in oklab, var(--color-alabaster) 85%, white);
+    box-shadow: 0 2px 8px rgba(2, 6, 23, .06);
+    transition: transform .2s ease, background-color .2s ease;
+  }
+
+  .icon-pill-hover {
+    @apply group-hover:scale-105;
+  }
+
+  /* Chips (sin borde) */
+  .chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-sm text-ink/80 backdrop-blur-sm transition-colors;
+    background-color: color-mix(in oklab, var(--color-alabaster) 88%, white);
+    box-shadow: 0 1px 2px rgba(2, 6, 23, .06);
+  }
+
+  .chip-hover:hover {
+    background-color: color-mix(in oklab, var(--color-alabaster) 95%, white);
+    box-shadow: 0 6px 16px rgba(2, 6, 23, .10);
+  }
+
+  /* Inputs */
+  .field {
+    @apply space-y-1;
+  }
+
+  .label {
+    @apply text-sm font-medium;
+  }
+
+  .input,
+  .textarea,
+  .select {
+    @apply w-full rounded-xl px-3 py-2 bg-white/90 shadow-sm outline-none transition focus:ring-2 focus:ring-indigo/30;
+    border: 1px solid color-mix(in oklab, var(--color-alabaster) 70%, #d0d5dd);
+  }
+
+  .textarea {
+    @apply min-h-[120px];
+  }
+
+  /* Navlinks */
+  .nav-link {
+    @apply px-3 py-2 rounded-lg text-sm font-medium text-ink/80 hover:bg-alabaster/60;
+  }
+
+  .nav-link-active {
+    @apply text-indigo bg-alabaster;
+  }
+}
